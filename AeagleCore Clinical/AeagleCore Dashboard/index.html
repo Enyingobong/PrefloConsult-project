@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aeaglecore - Dashboard</title>
+    <!-- FontAwesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo"><img src="IMG-20260729-WA0016(1).jpg" width="200px" height="200px">
+                <h2><i class="fa-solid fa-eagle"></i> aeaglecore</h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="blog"><i class="fa-solid fa-heart-pulse"></i> Health Blog</button>
+                <button class="nav-btn" data-target="notifications"><i class="fa-solid fa-bell"></i> Notifications <span class="badge" id="noti-badge">3</span></button>
+                <button class="nav-btn" data-target="contact"><i class="fa-solid fa-envelope"></i> Contact Us</button>
+                <button class="nav-btn" data-target="settings"><i class="fa-solid fa-gear"></i> Settings & Profile</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <h1 id="page-title">Health Blog</h1>
+                <div class="user-avatar-top" onclick="switchTab('settings')">
+                    <img id="top-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="User Profile">
+                </div>
+            </header>
+
+            <!-- Dynamic Sections -->
+            <div class="content-body">
+                
+                <!-- Health Blog Section -->
+                <section id="blog" class="content-section active">
+                    <div class="blog-grid">
+                        <article class="blog-card">
+                            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=500" alt="Mindfulness">
+                            <div class="blog-info">
+                                <span class="tag">Wellness</span>
+                                <h3>5 Morning Habits for Mental Clarity</h3>
+                                <p>Start your day right with these proven mindfulness exercises and routines...</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                        </article>
+                        <article class="blog-card">
+                            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500" alt="Nutrition">
+                            <div class="blog-info">
+                                <span class="tag">Nutrition</span>
+                                <h3>The Truth About Meal Prepping</h3>
+                                <p>How planning your weekly meals can dramatically improve your metabolic health...</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Notifications Section -->
+                <section id="notifications" class="content-section">
+                    <div class="card">
+                        <div class="section-header">
+                            <h3>Recent Alerts</h3>
+                            <button class="btn btn-secondary" id="clear-noti-btn">Mark all as read</button>
+                        </div>
+                        <ul class="notification-list">
+                            <li class="noti-item unread">
+                                <i class="fa-solid fa-circle-exclamation text-alert"></i>
+                                <div class="noti-text">
+                                    <p><strong>Security Alert:</strong> New login detected from a new device.</p>
+                                    <s4pan class="time">2 mins ago</span>
+                                </div>
+                            </li>
+                            <li class="noti-item unread">
+                                <i class="fa-solid fa-heart text-health"></i>
+                                <div class="noti-text">
+                                    <p><strong>Health Blog:</strong> Dr. Aris published a new article: "Hydration Myths".</p>
+                                    <span class="time">1 hour ago</span>
+                                </div>
+                            </li>
+                            <li class="noti-item unread">
+                                <i class="fa-solid fa-calendar text-info"></i>
+                                <div class="noti-text">
+                                    <p><strong>System:</strong> Scheduled maintenance tonight at 12:00 AM UTC.</p>
+                                    <span class="time">5 hours ago</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Contact Us Section -->
+                <section id="contact" class="content-section">
+                    <div class="card compact-form">
+                        <h3>Get in Touch</h3>
+                        <p class="subtitle">Have questions or feedback about aeaglecore? Drop us a message.</p>
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="contact-name">Name</label>
+                                <input type="text" id="contact-name" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email</label>
+                                <input type="email" id="contact-email" required placeholder="john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message">Message</label>
+                                <textarea id="contact-message" rows="5" required placeholder="How can we help you?"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Settings & Profile Section -->
+                <section id="settings" class="content-section">
+                    <div class="settings-grid">
+                        <!-- Profile Card -->
+                        <div class="card profile-card">
+                            <div class="avatar-upload">
+                                <img id="profile-preview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Avatar">
+                                <label type="button" class="btn-avatar-edit">Update Pic</label>
+                            </div>
+                            <h3 id="display-name">Jane Doe</h3>
+                            <p id="display-email">jane.doe@aeaglecore.com</p>
+                        </div>
+                        
+                        <!-- Settings Options Form -->
+                        <div class="card settings-form">
+                            <h3>Account Settings</h3>
+                            <form id="profile-form">
+                                <div class="form-group">
+                                    <label for="username">Update Name</label>
+                                    <input type="text" id="username" value="Jane Doe">
+                                </div>
+                                <div class="form-group">
+                                    <label for="useremail">Update Email</label>
+                                    <input type="email" id="useremail" value="jane.doe@aeaglecore.com">
+                                </div>
+                                <div class="form-group toggles">
+                                    <label class="toggle-label">
+                                        <input type="checkbox" checked id="email-notif-toggle">
+                                        <span>Enable Email Notifications</span>
+                                    </label>
+                                    <label class="toggle-label">
+                                        <input type="checkbox" id="darkmode-toggle">
+                                        <span>Dark Mode (Experimental)</span>
+                                    </label>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+     <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aeaglecore clinical - Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ================= CONTEXT 1: LOGIN PAGE ================= -->
+    <main id="loginView" class="login-container">
+        <div class="brand-header">
+            <div class="brand-logo"><img src="IMG-20260729-WA0016(1).jpg" width="250px" height="250px"></div>
+            <p class="brand-subtitle">Secure Practitioner Access Portal</p>
+        </div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="username">Clinical Email / ID</label>
+                <input type="text" id="username" placeholder="dr.smith@aeaglecore.com" required autocomplete="username">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Security Password</label>
+                <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="btn-submit">Authorize & Enter</button>
+        </form>
+
+        <div class="form-footer">
+            <p>Protected by aeaglecore Infrastructure Enterprise Security.</p>
+        </div>
+    </main>
+
+    <!-- ================= CONTEXT 2: WELCOME LANDING PAGE ================= -->
+    <div id="dashboardView" class="dashboard-container hidden">
+        <header class="dash-nav">
+            <div class="brand-logo">aeaglecore<span>clinical</span></div>
+            <div class="user-profile">
+                <div class="avatar" id="avatarInitials">DS</div>
+                <div>
+                    <div style="font-weight: 600; font-size: 0.9rem;" id="userDisplayEmail">Dr. Smith</div>
+                    <div style="font-size: 0.75rem; color: var(--text-light);">Active Session</div>
+                </div>
+                <button class="btn-logout" onclick="handleLogout()">Sign Out</button>
+            </div>
+        </header>
+
+        <main class="dash-content">
+            <section class="welcome-hero">
+                <h1>Welcome Back, <span id="welcomeName">Practitioner</span></h1>
+                <p>Here is your clinical overview for today. All environments are encrypted and compliant.</p>
+            </section>
+
+            <section class="grid-modules">
+                <div class="module-card">
+                    <span class="module-icon">📋</span>
+                    <h3>Patient Queue</h3>
+                    <p>View scheduled appointments, check-ins, and digital intake forms for your shift.</p>
+                </div>
+                <div class="module-card">
+                    <span class="module-icon">🧬</span>
+                    <h3>Electronic Health Records</h3>
+                    <p>Access, update, and sign off on encrypted clinical documentation and lab results.</p>
+                </div>
+                <div class="module-card">
+                    <span class="module-icon">⚡</span>
+                    <h3>Core Analytics</h3>
+                    <p>Review systemic patient metrics, operational telemetry, and diagnostic diagnostics.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

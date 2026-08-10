@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aeaglecore - Patient  Consultation Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for clean iconography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="IMG-20260729-WA0016(1).jpg" width="200px" height="200px">
+            </div>
+            <nav class="nav-menu">
+                <a href="#lab-results" class="nav-item active" data-target="lab-results">
+                    <i class="fa-solid fa-flask"></i> Laboratory Results
+                </a>
+                <a href="#prescription" class="nav-item" data-target="prescription">
+                    <i class="fa-solid fa-pills"></i> Prescription Management
+                </a>
+                <a href="#billing" class="nav-item" data-target="billing">
+                    <i class="fa-solid fa-credit-card"></i> Billing & Payments
+                </a>
+                <a href="#notifications" class="nav-item" data-target="notifications">
+                    <i class="fa-solid fa-bell"></i> Notifications <span class="badge" id="noti-badge">3</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <h1 id="page-title">Laboratory Results</h1>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User Avatar" class="avatar">
+                    <div class="user-info">
+                        <span class="user-name">Alex Morgan</span>
+                        <span class="user-role">Patient ID: #AE-9402</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Sections -->
+            <div class="content-body">
+                
+                <!-- 1. Laboratory Results Section -->
+                <section id="lab-results" class="content-section active">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recent Test Logs</h3>
+                            <button class="btn btn-primary"><i class="fa-solid fa-download"></i> Download All</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Test Name</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Result</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Complete Blood Count (CBC)</strong></td>
+                                    <td>July 28, 2026</td>
+                                    <td><span class="status status-success">Completed</span></td>
+                                    <td>Normal</td>
+                                    <td><button class="btn btn-icon"><i class="fa-solid fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lipid Panel</strong></td>
+                                    <td>July 15, 2026</td>
+                                    <td><span class="status status-success">Completed</span></td>
+                                    <td>Borderline High</td>
+                                    <td><button class="btn btn-icon"><i class="fa-solid fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Metabolic Panel (CMP)</strong></td>
+                                    <td>Aug 02, 2026</td>
+                                    <td><span class="status status-pending">Pending</span></td>
+                                    <td>--</td>
+                                    <td><button class="btn btn-icon" disabled><i class="fa-solid fa-clock"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 2. Prescription Management Section -->
+                <section id="prescription" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Active Medications</h3>
+                            <button class="btn btn-primary" id="request-refill-btn"><i class="fa-solid fa-rotate-right"></i> Request Refill</button>
+                        </div>
+                        <div class="prescription-grid">
+                            <div class="prescription-card">
+                                <div class="p-icon"><i class="fa-solid fa-capsules"></i></div>
+                                <h4>Amoxicillin 500mg</h4>
+                                <p class="dosage">Take 1 capsule 3 times daily</p>
+                                <span class="duration">7 Days remaining (Refills: 1)</span>
+                            </div>
+                            <div class="prescription-card">
+                                <div class="p-icon"><i class="fa-solid fa-tablet-button"></i></div>
+                                <h4>Lisinopril 10mg</h4>
+                                <p class="dosage">Take 1 tablet daily in the morning</p>
+                                <span class="duration">Chronic condition (Refills: 4)</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Billing & Payments Section -->
+                <section id="billing" class="content-section">
+                    <div class="billing-summary">
+                        <div class="metric-card pattern-bg">
+                            <span>Total Outstanding Balance</span>
+                            <h2>$120.00</h2>
+                            <button class="btn btn-light" onclick="payBill()">Pay Outstanding Bill</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Invoice History</h3>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice ID</th>
+                                    <th>Service</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#INV-8832</td>
+                                    <td>Lab Work - Blood Test</td>
+                                    <td>July 28, 2026</td>
+                                    <td>$75.00</td>
+                                    <td><span class="status status-pending">Unpaid</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#INV-8711</td>
+                                    <td>General Consultation</td>
+                                    <td>July 15, 2026</td>
+                                    <td>$45.00</td>
+                                    <td><span class="status status-pending">Unpaid</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#INV-8540</td>
+                                    <td>Pharmacy Copay</td>
+                                    <td>June 12, 2026</td>
+                                    <td>$15.00</td>
+                                    <td><span class="status status-success">Paid</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 4. Notifications Section -->
+                <section id="notifications" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Your Alerts</h3>
+                            <button class="btn btn-secondary" id="clear-noti-btn">Mark all as read</button>
+                        </div>
+                        <div class="notification-list" id="notification-container">
+                            <div class="notification-item unread">
+                                <div class="noti-dot"></div>
+                                <div class="noti-text">
+                                    <p>Your <strong>Laboratory Results</strong> for Complete Blood Count are now ready.</p>
+                                    <span class="noti-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="noti-dot"></div>
+                                <div class="noti-text">
+                                    <p>Invoice <strong>#INV-8832</strong> has been generated and is awaiting payment.</p>
+                                    <span class="noti-time">1 day ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="noti-dot"></div>
+                                <div class="noti-text">
+                                    <p>Prescription refill for <strong>Lisinopril</strong> has been approved by Dr. Evans.</p>
+                                    <span class="noti-time">3 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
